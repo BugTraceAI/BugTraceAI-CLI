@@ -236,6 +236,10 @@ class BugTraceApp(App):
             final_state = self._finished_event["state"] if self._finished_event else "failed"
             if process.stop_requested:
                 final_state = "stopped"
+            elif code != 0:
+                final_state = "failed"
+                if self._terminal_event and not self._tui_quitting:
+                    self._log("ERROR", f"Scanner exited with an error (exit {code}).")
             if not self._terminal_event and not self._tui_quitting:
                 if final_state == "failed":
                     self._log("ERROR", f"Scanner exited without a completion event (exit {code}).")
